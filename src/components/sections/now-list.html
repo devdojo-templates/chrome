@@ -1,0 +1,24 @@
+<Props
+    heading="Currently"
+    showHeading="1"
+    :now="[]"
+/>
+<!--
+    The Now list. A description list rather than another row of links: these are
+    statements, not destinations, and they should not look clickable. Entries
+    come from src/data/collections/now.json.
+-->
+<section class="pt-16 sm:pt-20">
+    <If condition="showHeading == '1'">
+    <h2 class="font-display text-base font-semibold text-ink">{heading}</h2>
+    </If>
+
+    <dl class="mt-5 flex flex-col">
+        <Foreach now="item">
+        <div class="flex flex-col gap-x-6 gap-y-1 border-t border-line py-4 first:border-t-0 sm:flex-row">
+            <dt class="w-28 shrink-0 text-base font-medium text-ink sm:text-sm">{item.term}</dt>
+            <dd class="max-w-[58ch] text-base/7 text-pretty text-muted sm:text-sm/6">{item.detail}</dd>
+        </div>
+        </Foreach>
+    </dl>
+</section>

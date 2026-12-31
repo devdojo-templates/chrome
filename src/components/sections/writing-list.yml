@@ -1,0 +1,50 @@
+title: Writing
+description: The list of posts — a short list on the home page, or the full archive with dates in the margin
+fields:
+    showHeading:
+        type: toggle
+        label: Show the heading
+        default: "1"
+    heading:
+        type: text
+        label: Heading
+        default: "Writing"
+    variant:
+        type: select
+        label: Layout
+        description: Compact puts the date beside the title. Archive moves it into the left margin and shows each excerpt.
+        default: "compact"
+        options:
+            compact: "Compact — title and date on one line"
+            archive: "Archive — date in the margin, with excerpts"
+    limit:
+        type: number
+        label: Maximum posts
+        description: Zero shows every post.
+        default: "0"
+        min: 0
+        max: 50
+        step: 1
+    excludeSlug:
+        type: text
+        label: Hide the post with this slug
+        description: A post page sets this to its own slug, so the list never links back to itself.
+        default: ""
+    showLink:
+        type: toggle
+        label: Show the link below the list
+        default: "1"
+    linkText:
+        type: text
+        label: Link text
+        default: "All writing"
+    linkHref:
+        type: url
+        label: Link
+        default: "/writing"
+    writings:
+        type: repeater
+        label: Posts
+        source: writings
+        item_label: title
+        add_button_label: Add post

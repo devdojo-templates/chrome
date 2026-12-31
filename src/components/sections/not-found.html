@@ -1,0 +1,18 @@
+<Props
+    heading="This page moved, or never existed."
+    body="Either way it is not here. The writing is probably what you were after."
+    buttonText="Read the writing"
+    buttonLink="/writing"
+    secondaryText="Go home"
+    secondaryLink="/"
+/>
+<!-- The 404. Same voice as the rest of the site, and two ways out. -->
+<section class="pt-16 sm:pt-24">
+    <h1 class="display-greeting font-display font-semibold text-balance text-ink">{heading}</h1>
+    <p class="mt-5 max-w-[58ch] text-base/7 text-pretty text-muted">{body}</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="{buttonLink}" class="rounded-lg bg-accent px-3.5 py-2 text-base font-medium text-accent-ink hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">{buttonText}</a>
+        <a href="{secondaryLink}" class="rounded-lg border border-line px-3.5 py-2 text-base font-medium text-ink hover:border-ink/25 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">{secondaryText}</a>
+    </div>
+</section>

@@ -1,0 +1,16 @@
+title: Page heading
+description: The title and one-line summary at the top of an inner page
+fields:
+    title:
+        type: text
+        label: Title
+        default: "Writing"
+    showLede:
+        type: toggle
+        label: Show the summary line
+        default: "1"
+    lede:
+        type: textarea
+        label: Summary line
+        rows: 3
+        default: "Notes on design, pricing, and the parts of building software nobody photographs."

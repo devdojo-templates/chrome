@@ -1,0 +1,35 @@
+title: Header
+description: The identity block — avatar, name, tagline, and the page links beside them
+fields:
+    avatar:
+        type: image
+        label: Avatar
+        description: Square image. It is shown as a 48px circle, and the same face is used as the site's favicon.
+        default: "/images/avatar.jpg"
+    name:
+        type: text
+        label: Name
+        default: "Nico Fenn"
+    tagline:
+        type: text
+        label: Tagline
+        description: The quiet second line under the name.
+        default: "Since 1994"
+    current:
+        type: text
+        label: Current page URL
+        description: Set by each page. The matching link is shown in full-strength ink instead of grey.
+        default: ""
+    links:
+        type: repeater
+        label: Page links
+        source: site.nav_links
+        item_label: text
+        add_button_label: Add link
+        sub_fields:
+            text:
+                type: text
+                label: Label
+            url:
+                type: url
+                label: URL

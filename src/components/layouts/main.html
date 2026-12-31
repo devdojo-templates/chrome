@@ -1,0 +1,39 @@
+<Props title="" description="" current="" />
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title and description are set per page, as attributes on this layout component -->
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{description}">
+    <meta property="og:type" content="website">
+
+    <!-- The favicon is the avatar itself, circularly clipped and embedded in one self-contained file -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/images/avatar-180.jpg">
+
+    <!-- Inter Tight for display, Inter for text. One request, only the weights this site uses -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+
+    <!-- The line below loads Tailwind and inlines your src/css/site.css -->
+    <Vite src="src/css/site.css" />
+</head>
+<body class="isolate bg-canvas font-sans text-ink" data-instant-navigation>
+    <div class="mx-auto max-w-[42rem] px-6">
+        <Nav :links="site.nav_links" :current="current"/>
+
+        <main>
+            <Slot />
+        </main>
+
+        <Footer :links="site.social_links"/>
+    </div>
+</body>
+</html>

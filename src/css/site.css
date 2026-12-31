@@ -1,0 +1,287 @@
+/*
+    Chrome — the whole design system in one file.
+
+    Inlined right after Tailwind by @vite in the layout, so everything here
+    reaches every page. The @theme block below is the ONLY place a real colour
+    or font value appears in this template: the tokens become real Tailwind
+    utilities (bg-canvas, text-ink, text-muted, border-line, bg-accent,
+    font-display), and the markup never writes a hex again. Retune the palette
+    here and the whole site moves with it.
+*/
+
+@theme {
+    /*
+        Two surfaces, and that is the entire background system. Canvas is the
+        paper; surface is the one faint well a row settles into on hover.
+    */
+    --color-canvas: #ffffff;
+    --color-surface: #fafafa;
+
+    /* Type, in two tiers. ink 19.0:1 on canvas, muted 5.06:1 — both clear AA. */
+    --color-ink: #111113;
+    --color-muted: #6e6e76;
+
+    /*
+        The single hairline weight in the design. Alpha, not a solid grey, so
+        it composites correctly over canvas and over the hover well alike.
+    */
+    --color-line: rgb(17 17 19 / 0.09);
+
+    /*
+        The accent IS the ink. This template is achromatic on purpose: a solid
+        near-black button, and type that sits on it in canvas white.
+    */
+    --color-accent: #111113;
+    --color-accent-ink: #ffffff;
+
+    /*
+        The one chromatic moment on the entire site: the dot marking a project
+        that is still alive. 3.37:1 against canvas, which clears the 3:1 floor
+        for a non-text indicator. Nothing else here is allowed colour.
+    */
+    --color-live: #12a150;
+
+    --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /*
+        The roll's easing. Deliberately symmetric rather than the usual
+        front-loaded ease-out: an ease-out finishes ninety percent of the
+        travel in the first fifth of its duration, which makes the turn
+        complete before the eye has followed it. Easing in and out keeps the
+        whole revolution legible, which is the entire point of it.
+    */
+    --ease-roll: cubic-bezier(0.72, 0, 0.24, 1);
+}
+
+/*
+    The greeting. Fluid between phone and desktop so the hero never needs a
+    breakpoint, and tight enough in the leading that the two lines — the ink
+    one and the muted one — read as a single object rather than two sentences.
+*/
+.display-greeting {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+/*
+    THE SIGNATURE — the roll.
+
+    Every row title is printed twice, one copy stacked directly beneath the
+    other inside a mask. On hover the pair travels up exactly one title height:
+    the visible copy leaves through the top as its twin arrives from below, so
+    the words turn over in place. One revolution, 440ms, and no JavaScript
+    anywhere in this template.
+
+    The twin is absolutely positioned over the original rather than stacked in
+    normal flow, which keeps the mask exactly as tall as the real title — so a
+    long title that wraps to two lines rolls just as cleanly as one that does
+    not, and no fixed line height has to be guessed at.
+*/
+.row-title {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+.row-title span {
+    display: block;
+    transition: translate 0.44s var(--ease-roll);
+}
+
+/* The twin waits one full title height below the mask. */
+.row-title span + span {
+    position: absolute;
+    inset: 0;
+    translate: 0 100%;
+}
+
+.row:hover .row-title span,
+.row:focus-visible .row-title span {
+    translate: 0 -100%;
+}
+
+.row:hover .row-title span + span,
+.row:focus-visible .row-title span + span {
+    translate: 0 0;
+}
+
+/*
+    The arrow that rides every row, sliding in beside the title as it turns.
+*/
+.row .row-arrow {
+    transition:
+        translate 0.3s var(--ease-roll),
+        opacity 0.3s var(--ease-roll);
+    opacity: 0;
+    translate: -0.25rem 0;
+}
+
+.row:hover .row-arrow,
+.row:focus-visible .row-arrow {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/*
+    The margin note on /writing: the one element allowed outside the column.
+    Above lg the date sits in the left margin as a marginal note; below that
+    breakpoint it folds back into the row as an ordinary line.
+*/
+@media (width >= 64rem) {
+    .margin-note {
+        position: absolute;
+        right: calc(100% + --spacing(10));
+        top: --spacing(4);
+        text-align: right;
+        white-space: nowrap;
+    }
+}
+
+/*
+    Post bodies arrive as raw HTML from the writings collection, so they cannot
+    carry utility classes. This is the whole prose contract — every element the
+    editor can produce is styled here.
+*/
+.prose > * + * {
+    margin-top: --spacing(6);
+}
+
+.prose p {
+    font-size: var(--text-base);
+    line-height: --spacing(7);
+    color: var(--color-ink);
+    text-wrap: pretty;
+}
+
+.prose h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-top: --spacing(12);
+}
+
+.prose h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    margin-top: --spacing(10);
+}
+
+.prose a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+.prose a:hover {
+    text-decoration-color: var(--color-ink);
+}
+
+.prose ul,
+.prose ol {
+    padding-left: --spacing(5);
+    color: var(--color-ink);
+}
+
+.prose ul {
+    list-style-type: disc;
+}
+
+.prose ol {
+    list-style-type: decimal;
+}
+
+.prose li {
+    font-size: var(--text-base);
+    line-height: --spacing(7);
+    margin-top: --spacing(2);
+}
+
+.prose li::marker {
+    color: var(--color-muted);
+}
+
+.prose blockquote {
+    border-left: 1px solid var(--color-ink);
+    padding-left: --spacing(6);
+    font-size: var(--text-lg);
+    line-height: --spacing(8);
+    color: var(--color-ink);
+}
+
+.prose strong {
+    font-weight: 600;
+}
+
+.prose img {
+    border-radius: var(--radius-xl);
+    width: 100%;
+}
+
+.prose code {
+    font-size: var(--text-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding-inline: --spacing(1.5);
+}
+
+.prose pre {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    padding: --spacing(5);
+    overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: --spacing(6);
+    color: var(--color-ink);
+}
+
+.prose pre code {
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+.prose hr {
+    border-color: var(--color-line);
+    margin-block: --spacing(10);
+}
+
+/*
+    Reduced motion keeps every state reachable and simply stops it animating:
+    the title does not turn, the twin stays parked out of sight, and the arrow
+    still appears on hover without the slide. Nothing is ever left hidden.
+*/
+@media (prefers-reduced-motion: reduce) {
+    .row-title span,
+    .row .row-arrow {
+        transition: none;
+    }
+
+    .row:hover .row-title span,
+    .row:focus-visible .row-title span {
+        translate: 0 0;
+    }
+
+    .row:hover .row-title span + span,
+    .row:focus-visible .row-title span + span {
+        translate: 0 100%;
+    }
+
+    .row .row-arrow {
+        translate: 0 0;
+    }
+}

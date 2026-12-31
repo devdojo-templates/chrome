@@ -1,0 +1,13 @@
+<Props
+    title="Writing"
+    lede="Notes on design, pricing, and the parts of building software nobody photographs."
+    showLede="1"
+/>
+<!-- The opener on an inner page: the title, and one line saying what the page is. -->
+<section class="pt-16 sm:pt-20">
+    <h1 class="font-display text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">{title}</h1>
+
+    <If condition="showLede == '1'">
+    <p class="mt-4 max-w-[62ch] text-base/7 text-pretty text-muted">{lede}</p>
+    </If>
+</section>

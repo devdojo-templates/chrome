@@ -1,0 +1,28 @@
+title: Not found
+description: The 404 page — a plain explanation and two ways out
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "This page moved, or never existed."
+    body:
+        type: textarea
+        label: Body
+        rows: 3
+        default: "Either way it is not here. The writing is probably what you were after."
+    buttonText:
+        type: text
+        label: Primary button text
+        default: "Read the writing"
+    buttonLink:
+        type: url
+        label: Primary button link
+        default: "/writing"
+    secondaryText:
+        type: text
+        label: Secondary button text
+        default: "Go home"
+    secondaryLink:
+        type: url
+        label: Secondary button link
+        default: "/"

@@ -1,0 +1,44 @@
+title: Greeting
+description: The homepage opener — a two-tone greeting, three short paragraphs, and two actions
+fields:
+    greeting:
+        type: text
+        label: Greeting
+        description: The first line, in full-strength ink.
+        default: "Hey, I'm Nico."
+    subline:
+        type: text
+        label: Second line
+        description: Runs on from the greeting in muted grey. What you do, in four words.
+        default: "Designer, then founder."
+    bodyOne:
+        type: textarea
+        label: First paragraph
+        rows: 4
+        default: "I design software and then I go and build it. For eight years that meant interfaces for other people's companies — a logistics platform, two banks, one very patient hardware startup. Since 2020 it has mostly meant my own."
+    bodyTwo:
+        type: textarea
+        label: Second paragraph
+        rows: 4
+        default: "I'm interested in the unglamorous half of product work: what to delete, what to charge, who a screen is actually for. Most of what I write here comes out of getting one of those wrong first."
+    bodyThree:
+        type: textarea
+        label: Third paragraph
+        rows: 4
+        default: "Right now I'm building Halfmoon, scheduling software for studios that bill by the day. Before that I sold Passe, and before that I ran a candle shop for two winters to find out how inventory really works."
+    buttonText:
+        type: text
+        label: Primary button text
+        default: "Get in touch"
+    buttonLink:
+        type: url
+        label: Primary button link
+        default: "mailto:nico@fenn.co"
+    secondaryText:
+        type: text
+        label: Secondary button text
+        default: "Read the writing"
+    secondaryLink:
+        type: url
+        label: Secondary button link
+        default: "/writing"

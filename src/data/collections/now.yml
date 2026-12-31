@@ -1,0 +1,5 @@
+# Column types for now.json — the source of truth the builder reads
+# when it opens this collection in the Content editor or in a repeater.
+fields:
+    term: { type: text }
+    detail: { type: text }

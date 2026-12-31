@@ -1,0 +1,11 @@
+# Column types for writings.json — the source of truth the builder reads:
+# richtext columns open in the rich editor (the Content drawer, and any
+# section repeater that lists this collection).
+fields:
+    title: { type: text }
+    slug: { type: text }
+    description: { type: textarea }
+    dateFormatted: { type: text }
+    readTime: { type: text }
+    link: { type: url }
+    content: { type: richtext }

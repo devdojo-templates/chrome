@@ -1,0 +1,33 @@
+<Props
+    greeting="Hey, I'm Nico."
+    subline="Designer, then founder."
+    bodyOne="I design software and then I go and build it. For eight years that meant interfaces for other people's companies — a logistics platform, two banks, one very patient hardware startup. Since 2020 it has mostly meant my own."
+    bodyTwo="I'm interested in the unglamorous half of product work: what to delete, what to charge, who a screen is actually for. Most of what I write here comes out of getting one of those wrong first."
+    bodyThree="Right now I'm building Halfmoon, scheduling software for studios that bill by the day. Before that I sold Passe, and before that I ran a candle shop for two winters to find out how inventory really works."
+    buttonText="Get in touch"
+    buttonLink="mailto:nico@fenn.co"
+    secondaryText="Read the writing"
+    secondaryLink="/writing"
+/>
+<!--
+    The greeting. Two lines that read as one object — the ink line says who you
+    are, the muted line says what you do — then three short paragraphs and the
+    two things a visitor might actually want to do next.
+-->
+<section class="pt-16 sm:pt-20">
+    <h1 class="display-greeting font-display font-semibold text-balance text-ink">
+        {greeting}
+        <span class="block text-muted">{subline}</span>
+    </h1>
+
+    <div class="mt-8 flex flex-col gap-y-5">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyOne}</p>
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyTwo}</p>
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyThree}</p>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="{buttonLink}" class="rounded-lg bg-accent px-3.5 py-2 text-base font-medium text-accent-ink hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">{buttonText}</a>
+        <a href="{secondaryLink}" class="rounded-lg border border-line px-3.5 py-2 text-base font-medium text-ink hover:border-ink/25 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">{secondaryText}</a>
+    </div>
+</section>

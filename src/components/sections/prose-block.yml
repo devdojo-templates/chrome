@@ -1,0 +1,28 @@
+title: Paragraphs
+description: A run of plain paragraphs for pages that are mostly reading — leave one empty to hide it
+fields:
+    bodyOne:
+        type: textarea
+        label: First paragraph
+        rows: 4
+        default: "I moved to Lisbon in 2023 and have stayed longer than I told anyone I would. Most days start with two hours of writing before I open anything with a notification in it, which is the single change that has done the most for the quality of my work."
+    bodyTwo:
+        type: textarea
+        label: Second paragraph
+        rows: 4
+        default: "The bulk of my week goes to Halfmoon. It is small on purpose — me, one engineer, and a designer two days a week — and I would like to keep it that way for as long as the numbers allow."
+    bodyThree:
+        type: textarea
+        label: Third paragraph
+        rows: 4
+        default: "The rest goes to writing. I publish about once a month, usually after something has gone wrong often enough that I finally understand it."
+    bodyFour:
+        type: textarea
+        label: Fourth paragraph
+        rows: 4
+        default: ""
+    bodyFive:
+        type: textarea
+        label: Fifth paragraph
+        rows: 4
+        default: ""

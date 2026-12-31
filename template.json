@@ -1,0 +1,18 @@
+{
+    "name": "Chrome",
+    "dialect": "html",
+    "description": "A quiet single-column personal site — a two-tone greeting, hairline rows of writing and projects that catch the light under the cursor, and a Now page that reads like a letter.",
+    "icon": "🪞",
+    "repo": "https://github.com/devdojo-templates/chrome",
+    "order": 41,
+    "category": "blog",
+    "theme": "light",
+    "accent": "#111113",
+    "pages": [
+        "Home",
+        "Writing",
+        "Post",
+        "Projects",
+        "Now"
+    ]
+}

@@ -1,0 +1,20 @@
+title: Say hello
+description: The closing note — one sentence and an email address, with no form to fill in
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Say hello."
+    body:
+        type: textarea
+        label: Body
+        rows: 3
+        default: "I read everything and I reply to most of it. Tell me what you are building, or what you disagreed with."
+    buttonText:
+        type: text
+        label: Button text
+        default: "nico@fenn.co"
+    buttonLink:
+        type: url
+        label: Button link
+        default: "mailto:nico@fenn.co"

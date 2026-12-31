@@ -1,0 +1,58 @@
+[
+    {
+        "name": "Halfmoon",
+        "description": "Scheduling for studios that bill by the day, not the hour.",
+        "year": "2025",
+        "status": "Active",
+        "url": "https://example.com/halfmoon"
+    },
+    {
+        "name": "Fieldnote",
+        "description": "A research repository that a team of four can actually keep current.",
+        "year": "2024",
+        "status": "Active",
+        "url": "https://example.com/fieldnote"
+    },
+    {
+        "name": "Passe",
+        "description": "Door lists and guest check-in for independent venues. Sold in 2024.",
+        "year": "2023",
+        "status": "Acquired",
+        "url": "https://example.com/passe"
+    },
+    {
+        "name": "Tallow",
+        "description": "A candle shop I ran for two winters to learn how inventory really works.",
+        "year": "2022",
+        "status": "Closed",
+        "url": "https://example.com/tallow"
+    },
+    {
+        "name": "Kerning Club",
+        "description": "A weekly type puzzle. Nine thousand players, no way to charge for it.",
+        "year": "2021",
+        "status": "Closed",
+        "url": "https://example.com/kerning-club"
+    },
+    {
+        "name": "Sidecar",
+        "description": "Invoice reminders for freelancers. My first thing that ever made money.",
+        "year": "2020",
+        "status": "Acquired",
+        "url": "https://example.com/sidecar"
+    },
+    {
+        "name": "Mimeo",
+        "description": "A print-on-demand zine service. Beautiful margins, no customers.",
+        "year": "2018",
+        "status": "Closed",
+        "url": "https://example.com/mimeo"
+    },
+    {
+        "name": "Ninefold",
+        "description": "The first thing I ever shipped. A habit tracker, of course.",
+        "year": "2016",
+        "status": "Closed",
+        "url": "https://example.com/ninefold"
+    }
+]

@@ -1,0 +1,13 @@
+{
+    "name": "Nico Fenn",
+    "nav_links": [
+        { "text": "Writing", "url": "/writing" },
+        { "text": "Projects", "url": "/projects" },
+        { "text": "Now", "url": "/now" }
+    ],
+    "social_links": [
+        { "text": "Email", "url": "mailto:nico@fenn.co" },
+        { "text": "GitHub", "url": "https://github.com" },
+        { "text": "LinkedIn", "url": "https://linkedin.com" }
+    ]
+}

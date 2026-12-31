@@ -1,0 +1,23 @@
+<Props
+    note="Written and built in Lisbon."
+    copyright="Nico Fenn"
+    :links="[]"
+/>
+<!--
+    The footer closes the column with the same hairline the rows use. The links
+    come from the social_links key in src/data/site.json.
+-->
+<footer class="mt-20 flex flex-col gap-y-4 border-t border-line py-12 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+        <p class="text-base text-muted sm:text-sm">{note}</p>
+        <p class="mt-1 text-base text-muted sm:text-sm">&copy; {copyright}</p>
+    </div>
+
+    <ul role="list" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Foreach links="link">
+        <li class="text-base sm:text-sm">
+            <a href="{link.url}" target="_blank" rel="noopener" class="-mx-2 -my-1 rounded-md px-2 py-1 text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{link.text}</a>
+        </li>
+        </Foreach>
+    </ul>
+</footer>

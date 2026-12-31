@@ -1,0 +1,47 @@
+title: Projects
+description: The list of things you have built — name, one line, status, and the year it started
+fields:
+    showHeading:
+        type: toggle
+        label: Show the heading
+        default: "1"
+    heading:
+        type: text
+        label: Heading
+        default: "Projects"
+    showDescription:
+        type: toggle
+        label: Show the line under each name
+        description: Off for the short list on the home page, on for the full page.
+        default: "1"
+    limit:
+        type: number
+        label: Maximum projects
+        description: Zero shows every project.
+        default: "0"
+        min: 0
+        max: 50
+        step: 1
+    activeLabel:
+        type: text
+        label: Active status word
+        description: A project whose status matches this word gets the green dot. Everything else gets a grey one.
+        default: "Active"
+    showLink:
+        type: toggle
+        label: Show the link below the list
+        default: "1"
+    linkText:
+        type: text
+        label: Link text
+        default: "All projects"
+    linkHref:
+        type: url
+        label: Link
+        default: "/projects"
+    projects:
+        type: repeater
+        label: Projects
+        source: projects
+        item_label: name
+        add_button_label: Add project

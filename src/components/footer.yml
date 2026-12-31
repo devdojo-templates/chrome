@@ -1,0 +1,25 @@
+title: Footer
+description: The closing line — a short note, the copyright, and the places to find you
+fields:
+    note:
+        type: text
+        label: Note
+        description: One short line. Where you are, or what you are doing.
+        default: "Written and built in Lisbon."
+    copyright:
+        type: text
+        label: Copyright name
+        default: "Nico Fenn"
+    links:
+        type: repeater
+        label: Links
+        source: site.social_links
+        item_label: text
+        add_button_label: Add link
+        sub_fields:
+            text:
+                type: text
+                label: Label
+            url:
+                type: url
+                label: URL

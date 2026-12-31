@@ -1,0 +1,35 @@
+<!--
+    The post page: serves /writing/{slug} for every entry in
+    src/data/collections/writings.json, with the writings variable bound to
+    the entry whose slug matches the URL. Add a post by adding an entry there —
+    no new page file needed. The body is the entry's content HTML, styled by the
+    prose rules in src/css/site.css.
+-->
+<LayoutsMain
+    :title="writings.title"
+    :description="writings.description"
+    current="/writing">
+
+    <article class="pt-16 sm:pt-20">
+        <a href="/writing" class="group inline-flex items-center gap-x-1.5 text-base font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">
+            <svg viewBox="0 0 16 16" class="size-4 h-lh shrink-0 fill-current transition-[translate] duration-200 group-hover:-translate-x-0.5" aria-hidden="true"><path d="M7.5 12.7 2.8 8l4.7-4.7 1.06 1.06L5.67 7.25H13.2v1.5H5.67l2.89 2.89z"/></svg>
+            All writing
+        </a>
+
+        <p class="mt-8 text-base text-muted tabular-nums sm:text-sm">{writings.dateFormatted}<span class="mx-1.5 text-muted/40" aria-hidden="true">/</span>{writings.readTime}</p>
+
+        <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-pretty text-ink sm:text-4xl">{writings.title}</h1>
+
+        <p class="mt-4 max-w-[62ch] text-base/7 text-pretty text-muted">{writings.description}</p>
+
+        <div class="prose mt-10 max-w-[65ch]">
+            {!! writings.content !!}
+        </div>
+    </article>
+
+    <SectionsWritingList
+        heading="More writing"
+        show-link="0"
+        :exclude-slug="writings.slug"/>
+
+</LayoutsMain>

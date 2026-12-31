@@ -1,0 +1,8 @@
+# Column types for projects.json — the source of truth the builder reads
+# when it opens this collection in the Content editor or in a repeater.
+fields:
+    name: { type: text }
+    description: { type: text }
+    year: { type: text }
+    status: { type: text }
+    url: { type: url }

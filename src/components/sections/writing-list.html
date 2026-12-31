@@ -1,0 +1,72 @@
+<Props
+    heading="Writing"
+    showHeading="1"
+    variant="compact"
+    limit="0"
+    excludeSlug=""
+    showLink="1"
+    linkText="All writing"
+    linkHref="/writing"
+    :writings="[]"
+/>
+<!--
+    The writing rows. Posts come from src/data/collections/writings.json —
+    add one there and it appears here, in the archive, and at its own URL.
+
+    Each title is printed twice so it can turn over on hover — see .row-title in
+    src/css/site.css.
+
+    Two compositions from one component. Compact is the short list on the home
+    page: title and date on one line. Archive is the full list on /writing: the
+    date moves out into the left margin as a marginal note (the one element on
+    this site allowed outside the column) and the excerpt appears underneath.
+
+    A post page passes its own slug as excludeSlug so the list never offers you
+    the page you are already reading.
+-->
+<section class="pt-16 sm:pt-20">
+    <If condition="showHeading == '1'">
+    <h2 class="font-display text-base font-semibold text-ink">{heading}</h2>
+    </If>
+
+    <ul role="list" class="mt-5 flex flex-col">
+        <Foreach writings="item">
+        <If condition="item.slug != excludeSlug">
+        <li class="relative border-t border-line first:border-t-0">
+            <If variant="archive">
+            <p class="margin-note pt-4 text-base text-muted tabular-nums lg:pt-0 lg:text-sm">{item.dateFormatted}</p>
+            <a href="{item.link}" class="row group -mx-3 flex flex-col gap-y-1.5 rounded-xl px-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                <h3 class="flex items-center gap-x-1.5 font-display text-lg font-medium text-ink">
+                    <span class="row-title">
+                        <span>{item.title}</span>
+                        <span aria-hidden="true">{item.title}</span>
+                    </span>
+                    <svg viewBox="0 0 16 16" class="row-arrow size-4 h-lh shrink-0 fill-current" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+                </h3>
+                <p class="max-w-[62ch] text-base/7 text-pretty text-muted sm:text-sm/6">{item.description}</p>
+            </a>
+            <Else>
+            <a href="{item.link}" class="row group -mx-3 flex flex-col gap-x-6 gap-y-1 rounded-xl px-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 class="flex min-w-0 items-center gap-x-1.5 font-display text-base font-medium text-ink">
+                    <span class="row-title">
+                        <span>{item.title}</span>
+                        <span aria-hidden="true">{item.title}</span>
+                    </span>
+                    <svg viewBox="0 0 16 16" class="row-arrow size-4 h-lh shrink-0 fill-current" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+                </h3>
+                <p class="shrink-0 text-base text-muted tabular-nums sm:text-sm">{item.dateFormatted}</p>
+            </a>
+            </If>
+        </li>
+        </If>
+        <Break condition="loop.iteration == limit" />
+        </Foreach>
+    </ul>
+
+    <If condition="showLink == '1'">
+    <a href="{linkHref}" class="group mt-4 inline-flex items-center gap-x-1.5 text-base font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">
+        {linkText}
+        <svg viewBox="0 0 16 16" class="size-4 h-lh shrink-0 fill-current transition-[translate] duration-200 group-hover:translate-x-0.5" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+    </a>
+    </If>
+</section>

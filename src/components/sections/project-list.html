@@ -1,0 +1,65 @@
+<Props
+    heading="Projects"
+    showHeading="1"
+    showDescription="1"
+    limit="0"
+    activeLabel="Active"
+    showLink="1"
+    linkText="All projects"
+    linkHref="/projects"
+    :projects="[]"
+/>
+<!--
+    The project rows. Everything comes from
+    src/data/collections/projects.json — name, one line about it, the year
+    it started, and a status.
+
+    A project whose status matches the active label gets the green dot. That dot
+    is the only colour on this entire site, which is what makes it worth
+    reading; give a second thing colour and it stops meaning anything.
+-->
+<section class="pt-16 sm:pt-20">
+    <If condition="showHeading == '1'">
+    <h2 class="font-display text-base font-semibold text-ink">{heading}</h2>
+    </If>
+
+    <ul role="list" class="mt-5 flex flex-col">
+        <Foreach projects="item">
+        <li class="border-t border-line first:border-t-0">
+            <a href="{item.url}" target="_blank" rel="noopener" class="row group -mx-3 flex flex-col gap-x-6 gap-y-1 rounded-xl px-3 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:flex-row sm:items-baseline sm:justify-between">
+                <div class="min-w-0">
+                    <h3 class="flex items-center gap-x-1.5 font-display text-base font-medium text-ink">
+                        <span class="row-title">
+                            <span>{item.name}</span>
+                            <span aria-hidden="true">{item.name}</span>
+                        </span>
+                        <svg viewBox="0 0 16 16" class="row-arrow size-4 h-lh shrink-0 fill-current" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+                    </h3>
+                    <If condition="showDescription == '1'">
+                    <p class="mt-1 max-w-[62ch] text-base/7 text-pretty text-muted sm:text-sm/6">{item.description}</p>
+                    </If>
+                </div>
+
+                <p class="flex shrink-0 items-center gap-x-2 text-base text-muted tabular-nums sm:text-sm">
+                    <If condition="item.status == activeLabel">
+                    <span class="size-1.5 shrink-0 rounded-full bg-live" aria-hidden="true"></span>
+                    <Else>
+                    <span class="size-1.5 shrink-0 rounded-full bg-muted/40" aria-hidden="true"></span>
+                    </If>
+                    <span class="min-w-18">{item.status}</span>
+                    <span class="text-muted/40" aria-hidden="true">/</span>
+                    <span>{item.year}</span>
+                </p>
+            </a>
+        </li>
+        <Break condition="loop.iteration == limit" />
+        </Foreach>
+    </ul>
+
+    <If condition="showLink == '1'">
+    <a href="{linkHref}" class="group mt-4 inline-flex items-center gap-x-1.5 text-base font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-sm">
+        {linkText}
+        <svg viewBox="0 0 16 16" class="size-4 h-lh shrink-0 fill-current transition-[translate] duration-200 group-hover:translate-x-0.5" aria-hidden="true"><path d="M8.5 3.3 13.2 8l-4.7 4.7-1.06-1.06 2.89-2.89H2.8V7.25h7.53L7.44 4.36z"/></svg>
+    </a>
+    </If>
+</section>

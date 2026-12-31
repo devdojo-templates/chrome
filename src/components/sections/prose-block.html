@@ -1,0 +1,30 @@
+<Props
+    bodyOne="I moved to Lisbon in 2023 and have stayed longer than I told anyone I would. Most days start with two hours of writing before I open anything with a notification in it, which is the single change that has done the most for the quality of my work."
+    bodyTwo="The bulk of my week goes to Halfmoon. It is small on purpose — me, one engineer, and a designer two days a week — and I would like to keep it that way for as long as the numbers allow."
+    bodyThree="The rest goes to writing. I publish about once a month, usually after something has gone wrong often enough that I finally understand it."
+    bodyFour=""
+    bodyFive=""
+/>
+<!--
+    A block of plain paragraphs, for pages that are mostly reading. Leave a
+    paragraph empty and it disappears — that is what the checks below are for.
+-->
+<section class="pt-10 sm:pt-12">
+    <div class="flex flex-col gap-y-5">
+        <If condition="bodyOne != ''">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyOne}</p>
+        </If>
+        <If condition="bodyTwo != ''">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyTwo}</p>
+        </If>
+        <If condition="bodyThree != ''">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyThree}</p>
+        </If>
+        <If condition="bodyFour != ''">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyFour}</p>
+        </If>
+        <If condition="bodyFive != ''">
+        <p class="max-w-[65ch] text-base/7 text-pretty text-ink">{bodyFive}</p>
+        </If>
+    </div>
+</section>

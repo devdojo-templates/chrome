@@ -1,0 +1,18 @@
+title: Page layout
+description: The document shell every page renders inside — title, description, fonts, and the single centred column
+fields:
+    title:
+        type: text
+        label: Page title
+        description: Shown in the browser tab and in search results.
+        default: ""
+    description:
+        type: textarea
+        label: Page description
+        description: The one-sentence summary search engines and link previews use.
+        default: ""
+    current:
+        type: text
+        label: Current nav link
+        description: The URL of the nav link that belongs to this page, so it shows as the one you are on. Leave empty on the home page.
+        default: ""

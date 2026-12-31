@@ -1,0 +1,24 @@
+title: Currently
+description: The Now list — short statements about what you are doing, as terms and details
+fields:
+    showHeading:
+        type: toggle
+        label: Show the heading
+        default: "1"
+    heading:
+        type: text
+        label: Heading
+        default: "Currently"
+    now:
+        type: repeater
+        label: Entries
+        source: now
+        item_label: term
+        add_button_label: Add entry
+        sub_fields:
+            term:
+                type: text
+                label: Term
+            detail:
+                type: text
+                label: Detail
